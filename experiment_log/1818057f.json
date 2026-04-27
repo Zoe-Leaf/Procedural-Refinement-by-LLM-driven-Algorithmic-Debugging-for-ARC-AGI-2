@@ -1,0 +1,99 @@
+{
+  "task_id": "1818057f",
+  "is_solved": true,
+  "best_score": 1.0,
+  "pass_at_2_score": 1.0,
+  "train_passed": 3,
+  "train_total": 3,
+  "test_passed": 1,
+  "test_total": 1,
+  "num_experts": 8,
+  "best_expert_id": 5,
+  "elapsed_time": 166.17922925949097,
+  "total_prompt_tokens": 46774,
+  "total_completion_tokens": 172103,
+  "total_reasoning_tokens": 165652,
+  "total_tokens": 218877,
+  "expert_summary": [
+    {
+      "expert_id": 5,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 23157
+    },
+    {
+      "expert_id": 2,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 24827
+    },
+    {
+      "expert_id": 1,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 25752
+    },
+    {
+      "expert_id": 3,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 25254
+    },
+    {
+      "expert_id": 4,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 27975
+    },
+    {
+      "expert_id": 6,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 28451
+    },
+    {
+      "expert_id": 0,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 30790
+    },
+    {
+      "expert_id": 7,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 1,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 32671
+    }
+  ]
+}

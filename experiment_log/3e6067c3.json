@@ -1,0 +1,99 @@
+{
+  "task_id": "3e6067c3",
+  "is_solved": true,
+  "best_score": 1.0,
+  "pass_at_2_score": 1.0,
+  "train_passed": 3,
+  "train_total": 3,
+  "test_passed": 2,
+  "test_total": 2,
+  "num_experts": 8,
+  "best_expert_id": 0,
+  "elapsed_time": 1249.7946722507477,
+  "total_prompt_tokens": 853835,
+  "total_completion_tokens": 676148,
+  "total_reasoning_tokens": 611755,
+  "total_tokens": 1529983,
+  "expert_summary": [
+    {
+      "expert_id": 0,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 33623
+    },
+    {
+      "expert_id": 6,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 1,
+      "test_total": 2,
+      "score": 0.8,
+      "iteration": 3,
+      "tokens": 121211
+    },
+    {
+      "expert_id": 1,
+      "train_passed": 0,
+      "train_total": 3,
+      "test_passed": 0,
+      "test_total": 2,
+      "score": 0.0,
+      "iteration": 10,
+      "tokens": 538688
+    },
+    {
+      "expert_id": 4,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 1,
+      "tokens": 39307
+    },
+    {
+      "expert_id": 7,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 3,
+      "tokens": 114016
+    },
+    {
+      "expert_id": 5,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 4,
+      "tokens": 164217
+    },
+    {
+      "expert_id": 2,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 4,
+      "tokens": 161598
+    },
+    {
+      "expert_id": 3,
+      "train_passed": 3,
+      "train_total": 3,
+      "test_passed": 2,
+      "test_total": 2,
+      "score": 1.0,
+      "iteration": 9,
+      "tokens": 357323
+    }
+  ]
+}

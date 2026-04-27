@@ -1,0 +1,288 @@
+
+================================================================================
+  NEURO-SYMBOLIC APD DEMONSTRATION
+================================================================================
+Timestamp: 2026-01-29T07:44:36.295255
+Model: gemini-3-pro-preview
+
+================================================================================
+  STEP 1: Task Overview
+================================================================================
+Input Grid:
+ 2  2  2  2  4  4  2  2  2  2  2  2
+ 2  2  2  2  2  4  2  2  4  2  4  2
+ 4  2  2  2  2  2  2  2  2  2  4  2
+ 2  2  2  4  2  2  2  2  4  4  2  2
+ 2  2  4  2  2  2  2  2  4  4  2  2
+ 4  2  2  2  2  2  4  2  4  4  4  2
+ 2  4  2  4  2  2  4  2  2  4  2  2
+ 2  2  2  2  2  2  4  2  2  2  2  2
+ 2  4  2  2  2  2  4  2  2  4  2  2
+ 2  2  2  4  4  2  2  4  2  4  2  4
+
+Expected Output:
+ 2  2  2  2  4  4  2  2  2  2  2  2
+ 2  2  2  2  2  4  2  2  4  2  4  2
+ 4  2  2  2  2  2  2  2  2  2  4  2
+ 2  2  2  4  2  2  2  2  4  4  2  2
+ 2  2  4  2  2  2  2  2  4  8  2  2
+ 4  2  2  2  2  2  4  2  8  8  8  2
+ 2  4  2  4  2  2  4  2  2  8  2  2
+ 2  2  2  2  2  2  4  2  2  2  2  2
+ 2  4  2  2  2  2  4  2  2  4  2  2
+ 2  2  2  4  4  2  2  4  2  4  2  4
+
+================================================================================
+  STEP 2: Run Buggy Solver with Declarative Debugger
+================================================================================
+Executing buggy solver and capturing proof tree...
+
+--- Execution Result ---
+Passed: False
+
+Debugger Output with Proof Tree:
+
+Executing solve/2 with tracing...
+WRONG (Too General)
+RESULT: FAIL
+
+EXPECTED OUTPUT:
+  [2,2,2,2,4,4,2,2,2,2,2,2]
+  [2,2,2,2,2,4,2,2,4,2,4,2]
+  [4,2,2,2,2,2,2,2,2,2,4,2]
+  [2,2,2,4,2,2,2,2,4,4,2,2]
+  [2,2,4,2,2,2,2,2,4,8,2,2]
+  [4,2,2,2,2,2,4,2,8,8,8,2]
+  [2,4,2,4,2,2,4,2,2,8,2,2]
+  [2,2,2,2,2,2,4,2,2,2,2,2]
+  [2,4,2,2,2,2,4,2,2,4,2,2]
+  [2,2,2,4,4,2,2,4,2,4,2,4]
+
+ACTUAL OUTPUT:
+  [2,2,2,2,4,4,2,2,2,2,2,2]
+  [2,2,2,2,2,4,2,2,4,2,4,2]
+  [4,2,2,2,2,2,2,2,2,2,4,2]
+  [2,2,2,4,2,2,2,2,4,4,2,2]
+  [2,2,4,2,2,2,2,2,4,8,2,2]
+  [4,2,2,2,2,2,4,2,8,8,4,2]
+  [2,4,2,4,2,2,4,2,2,8,2,2]
+  [2,2,2,2,2,2,4,2,2,2,2,2]
+  [2,4,2,2,2,2,4,2,2,4,2,2]
+  [2,2,2,4,4,2,2,4,2,4,2,4]
+
+DIFFERENCES:
+  Cell(6,11): expected 8, got 4
+
+PROOF TREE:
+
+================================================================================
+  DECLARATIVE DEBUGGER - Materialized Proof Tree for APD Analysis
+  (Showing successful execution path with IN/OUT snapshots)
+================================================================================
+
++--[solve/2]
+|  IN:  solve([[2,2,2,2,4,4,2,2,2,2,2,2],[2,2,2,2,2,4,2,2,4,2,4,2],[4,2,2,2,2,2,2,2,2,2,4,2],[2,2,2,4,2,2,2,2,4,4,2,2],[2,2,4,2,2,2,2,2,4,4,2,2],[4,2,2,2,2,2,4,2,4,4,4,2],[2,4,2,4,2,2,4,2,2,4,2,2],[2,2,2,2,2,2,4,2,2,2,2,2],[2,4,2,2,2,2,4,2,2,4,2,2],[2,2,2,4,4,2,2,4,2,4,2,4]],_5240)
+|  OUT: solve([[2,2,2,2,4,4,2,2,2,2,2,2],[2,2,2,2,2,4,2,2,4,2,4,2],[4,2,2,2,2,2,2,2,2,2,4,2],[2,2,2,4,2,2,2,2,4,4,2,2],[2,2,4,2,2,2,2,2,4,4,2,2],[4,2,2,2,2,2,4,2,4,4,4,2],[2,4,2,4,2,2,4,2,2,4,2,2],[2,2,2,2,2,2,4,2,2,2,2,2],[2,4,2,2,2,2,4,2,2,4,2,2],[2,2,2,4,4,2,2,4,2,4,2,4]],[[2,2,2,2,4,4,2,2,2,2,2,2],[2,2,2,2,2,4,2,2,4,2,4,2],[4,2,2,2,2,2,2,2,2,2,4,2],[2,2,2,4,2,2,2,2,4,4,2,2],[2,2,4,2,2,2,2,2,4,8,2,2],[4,2,2,2,2,2,4,2,8,8,4,2],[2,4,2,4,2,2,4,2,2,8,2,2],[2,2,2,2,2,2,4,2,2,2,2,2],[2,4,2,2,2,2,4,2,2,4,2,2],[2,2,2,4,4,2,2,4,2,4,2,4]])
+|   +--[bk:map_grid_cells/3] bk:map_grid_cells([[2,2,2,2,4,4,2,2,2,2,2,2],[2,2,2,2,2,4,2,2,4,2,4,2],[4,2,2,2,2,2,2,2,2,2,4,2],[2,2,2,4,2,2,2,2,4,4,2,2],[2,2,4,2,2,2,2,2,4,4,2,2],[4,2,2,2,2,2,4,2,4,4,4,2],[2,4,2,4,2,2,4,2,2,4,2,2],[2,2,2,2,2,2,4,2,2,2,2,2],[2,4,2,2,2,2,4,2,2,4,2,2],[2,2,2,4,4,2,2,4,2,4,2,4]],transform([(6,10)]),[[2,2,2,2,4,4,2,2,2,2,2,2],[2,2,2,2,2,4,2,2,4,2,4,2],[4,2,2,2,2,2,2,2,2,2,4,2],[2,2,2,4,2,2,2,2,4,4,2,2],[2,2,4,2,2,2,2,2,4,8,2,2],[4,2,2,2,2,2,4,2,8,8,4,2],[2,4,2,4,2,2,4,2,2,8,2,2],[2,2,2,2,2,2,4,2,2,2,2,2],[2,4,2,2,2,2,4,2,2,4,2,2],[2,2,2,4,4,2,2,4,2,4,2,4]])
+|   |   +--[transform/5] transform([(6,10)],5,10,4,8)
+|   |   +--[transform/5] transform([(6,10)],6,9,4,8)
+|   |   +--[transform/5] transform([(6,10)],6,10,4,8)
+|   |   +--[transform/5] transform([(6,10)],7,10,4,8)
+
+================================================================================
+
+
+================================================================================
+  STEP 3: LLM APD Analysis
+================================================================================
+Calling LLM with APD analysis prompt...
+The LLM will apply APD rules to the proof tree to locate the bug.
+
+--- Prompt Sent to LLM (truncated) ---
+**CODE REFINEMENT REQUIRED - Attempt 2/10**
+
+Your code has gone through 1 iteration(s) of testing. Please carefully analyze:
+1. Your initial attempt and its results (shown below)
+2. The detailed execution trace of the most recent attempt
+3. Identify the root cause of failures
+
+Based on this analysis, produce an improved solution.
+
+**REFERENCE SOLUTION (Initial Generation):**
+
+<attempt iteration="1" rank="1">
+<code>
+```prolog
+% Buggy solver for APD demonstration
+% Note: bk module is loaded by the test harness
+% Task: Identify "cross" patterns of color 4 and change them to color 8
+
+solve(Input, Output) :-
+    bk:grid_dimensions(Input, Rows, Cols),
+    findall((R,C), (
+        between(1, Rows, R),
+        between(1, Cols, C),
+        is_cross_center(Input, R, C)
+    ), Centers),
+    bk:map_grid_cells(Input, transform(Centers), Output).
+
+is_cross_center(Grid, R, C) :-
+    bk:grid_cell(Grid, R, C, 4),
+    R_up is R - 1,    bk:grid_cell(Grid, R_up, C, 4),
+    R_down is R + 1,  bk:grid_cell(Grid, R_down, C, 4),
+    C_left is C - 1,  bk:grid_cell(Grid, R, C_left, 4),
+    C_right is C + 1, bk:grid_cell(Grid, R, C_right, 4).
+
+transform(Centers, R, C, OldVal, NewVal) :-
+    (   is_part_of_any_cross(R, C, Centers)
+    ->  NewVal = 8
+    ;   NewVal = OldVal
+    ).
+
+% BUG: The right neighbor check uses CC - 1 instead of CC + 1
+is_part_of_any_cross(R, C, Centers) :-
+    member((CR, CC), Centers),
+    (   (R =:= CR,     C =:= CC)
+    ;   (R =:= CR - 1, C =:= CC)
+    ;   (R =:= CR + 1, C =:= CC)
+    ;   (R =:= CR,     C =:= CC - 1)
+    ;   (R =:= CR,     C =:= CC - 1)  % BUG: Should be CC + 1
+    ),
+    !.
+
+```
+</code>
+<result>
+Train: 0/4
+</result>
+</attempt>
+
+**DECLARATIVE DEBUGGER OUTPUT (Iteration 1):**
+
+The following is the output from the declarative debugger showing:
+1. **INPUT/EXPECTED/ACTUAL grids** - visual comparison
+2. **DIFFERENCE SUMMARY** - specific cells that differ
+3. **PROOF TREE** - execution path with IN/OUT snapshots
+
+Before you produce your solution, apply **alg
+... [truncated] ...
+
+--- LLM Response with APD Analysis ---
+Time: 71.5s
+Tokens: input=2853, output=6328
+
+**APD Analysis:**
+
+1.  **Root Node:** `solve(Input, Output)`. The output grid differs from the expected grid at cell `(6, 11)`.
+    *   **Execution Step 1:** `bk:grid_dimensions` correctly retrieves dimensions.
+    *   **Execution Step 2:** `findall(..., Centers)` produces `[(6, 10)]`. Visual inspection of the input grid confirms that `(6, 10)` is the center of a cross of color 4. This step is correct.
+    *   **Execution Step 3:** `bk:map_grid_cells(Input, transform(Centers), Output)`. This applies the transformation.
+        *   **Sub-node:** `transform([(6,10)], 6, 11, 4, NewVal)`.
+            *   **Logic:** Calls `is_part_of_any_cross(6, 11, [(6,10)])`.
+            *   **Sub-node:** `is_part_of_any_cross(6, 11, [(6,10)])`.
+                *   **Input:** Check if `(6, 11)` is part of the cross centered at `(6, 10)`.
+                *   **Logic:** Checks if `(6, 11)` matches the center or any of the 4 neighbors.
+                *   **Failure:** `(6, 11)` is the **right** neighbor (`C = CC + 1`). The clauses in the buggy code were:
+                    *   `C =:= CC - 1` (Left)
+                    *   `C =:= CC - 1` (Left - Duplicate)
+                *   The check for `C =:= CC + 1` was missing. Thus, the predicate failed.
+            *   **Result:** `transform` assigned `NewVal = OldVal` (4) instead of 8.
+2.  **Bug Location:** `is_part_of_any_cross/3`.
+3.  **Root Cause:** A typo resulted in a duplicate check for the left neighbor and a missing check for the right neighbor.
+
+**Corrected Solution:**
+
+```prolog
+solve(Input, Output) :-
+    bk:grid_dimensions(Input, Rows, Cols),
+    % Find all centers of 'cross' patterns made of color 4
+    findall((R,C), (
+        between(1, Rows, R),
+        between(1, Cols, C),
+        is_cross_center(Input, R, C)
+    ), Centers),
+    % Apply transformation to color the crosses 8
+    bk:map_grid_cells(Input, transform(Centers), Output).
+
+% Checks if (R,C) is the center of a 4-color cross
+is_cross_center(Grid, R, C) :-
+    bk:grid_cell(Grid, R, C, 4),
+    R_up is R - 1,    bk:grid_cell(Grid, R_up, C, 4),
+    R_down is R + 1,  bk:grid_cell(Grid, R_down, C, 4),
+    C_left is C - 1,  bk:grid_cell(Grid, R, C_left, 4),
+    C_right is C + 1, bk:grid_cell(Grid, R, C_right, 4).
+
+% Transform cell: if part of a cross, change to 8; else keep value
+transform(Centers, R, C, OldVal, NewVal) :-
+    (   is_part_of_any_cross(R, C, Centers)
+    ->  NewVal = 8
+    ;   NewVal = OldVal
+    ).
+
+% Checks if (R,C) is part of any identified cross
+is_part_of_any_cross(R, C, Centers) :-
+    member((CR, CC), Centers),
+    (   (R =:= CR,     C =:= CC)
+    ;   (R =:= CR - 1, C =:= CC)
+    ;   (R =:= CR + 1, C =:= CC)
+    ;   (R =:= CR,     C =:= CC - 1)
+    ;   (R =:= CR,     C =:= CC + 1) % Fixed: Right neighbor check
+    ),
+    !.
+```
+
+================================================================================
+  STEP 4: Validate Fixed Code
+================================================================================
+
+--- Extracted Fixed Code ---
+solve(Input, Output) :-
+    bk:grid_dimensions(Input, Rows, Cols),
+    % Find all centers of 'cross' patterns made of color 4
+    findall((R,C), (
+        between(1, Rows, R),
+        between(1, Cols, C),
+        is_cross_center(Input, R, C)
+    ), Centers),
+    % Apply transformation to color the crosses 8
+    bk:map_grid_cells(Input, transform(Centers), Output).
+
+% Checks if (R,C) is the center of a 4-color cross
+is_cross_center(Grid, R, C) :-
+    bk:grid_cell(Grid, R, C, 4),
+    R_up is R - 1,    bk:grid_cell(Grid, R_up, C, 4),
+    R_down is R + 1,  bk:grid_cell(Grid, R_down, C, 4),
+    C_left is C - 1,  bk:grid_cell(Grid, R, C_left, 4),
+    C_right is C + 1, bk:grid_cell(Grid, R, C_right, 4).
+
+% Transform cell: if part of a cross, change to 8; else keep value
+transform(Centers, R, C, OldVal, NewVal) :-
+    (   is_part_of_any_cross(R, C, Centers)
+    ->  NewVal = 8
+    ;   NewVal = OldVal
+    ).
+
+% Checks if (R,C) is part of any identified cross
+is_part_of_any_cross(R, C, Centers) :-
+    member((CR, CC), Centers),
+    (   (R =:= CR,     C =:= CC)
+    ;   (R =:= CR - 1, C =:= CC)
+    ;   (R =:= CR + 1, C =:= CC)
+    ;   (R =:= CR,     C =:= CC - 1)
+    ;   (R =:= CR,     C =:= CC + 1) % Fixed: Right neighbor check
+    ),
+    !.
+
+--- Running Fixed Code ---
+Passed: True
+
+--- Testing on All Training Examples ---
+  Train #1: PASS
+  Train #2: PASS
+  Train #3: PASS
+
+[SUCCESS] All training examples passed!
+
+================================================================================
+  DEMO COMPLETE
+================================================================================
