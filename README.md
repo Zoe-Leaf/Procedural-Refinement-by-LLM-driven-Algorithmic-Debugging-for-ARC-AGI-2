@@ -1,5 +1,9 @@
 # ABPR: Agent-Based Program Repair with Neuro-Symbolic APD
 
+Paper link: https://arxiv.org/abs/2603.20334
+
+Our paper has been accepted at NeurIPS 2026 (Poster)! 🎉
+
 ABPR is a neuro-symbolic framework that combines Large Language Models (LLMs) with Algorithmic Program Debugging (APD) for automated iterative program repair on ARC-AGI tasks.
 
 ## Key Features
